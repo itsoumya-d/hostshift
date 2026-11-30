@@ -704,6 +704,49 @@ assert detect_degraded_nodes(report) == []
 - Telemetry evaluation computes deterministic health status based on configured operational thresholds.
 - Hardware sensor collection probes are delegated to environment-specific agent runners and OS daemons.
 
+## Partner Deployment Adaptation
+
+Diagnoses field partner environments, intermittent network connectivity, and device host constraints across distributed sites, adapting HostShift UI specifications and action queues to ensure deterministic operation:
+
+```python
+from hostshift import (
+    PartnerEnvironmentProfile,
+    adapt_uispec_for_partner,
+    diagnose_partner_environment,
+    validate_partner_data_schema,
+)
+
+# 1. Profile field partner site environment
+profile = PartnerEnvironmentProfile(
+    partner_id="field_health_initiative",
+    country_code="IND",
+    connectivity_mode="intermittent",
+    bandwidth_kbps=80,
+    primary_host="flutter",
+    locales=["en", "hi"],
+)
+
+# 2. Run diagnostic evaluation
+report = diagnose_partner_environment(profile)
+assert report.compatible is True
+assert report.offline_ready is True
+assert report.buffer_capacity == 100
+
+# 3. Adapt UI specification for field deployment
+uispec = {"id": "intake_form", "elements": [{"type": "image", "src": "logo.png"}]}
+adapted = adapt_uispec_for_partner(uispec, profile)
+assert adapted["offline_sync"]["enabled"] is True
+assert adapted["low_bandwidth_mode"] is True
+
+# 4. Verify partner sync payload
+payload = {"patient_id": "P-981", "timestamp": "2026-11-30T10:00:00Z"}
+assert validate_partner_data_schema(payload, ["patient_id", "timestamp"]) is True
+```
+
+### Scope & Constraints
+- Automatically enables offline buffering and degrades heavy media on constrained connections (< 100 kbps).
+- Supported host targets are Web, Flutter, Android, iOS, and Terminal. Direct hardware peripherals and radio gateways require external adapter bindings.
+
 ## Citation
 
 ```bibtex

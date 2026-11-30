@@ -17,6 +17,14 @@ The command line is the primary interface:
 
 from __future__ import annotations
 
+from .partner_deployment import (
+    DeploymentDiagnosticReport,
+    PartnerDeploymentError,
+    PartnerEnvironmentProfile,
+    adapt_uispec_for_partner,
+    diagnose_partner_environment,
+    validate_partner_data_schema,
+)
 from .telemetry import (
     ClusterTelemetryReport,
     HealthThresholds,
@@ -38,16 +46,22 @@ __version__ = "0.2.0"
 
 __all__ = [
     "ClusterTelemetryReport",
+    "DeploymentDiagnosticReport",
     "FinancialWorkflowConfig",
     "HealthThresholds",
     "NodeHealthEvaluation",
     "NodeTelemetrySample",
+    "PartnerDeploymentError",
+    "PartnerEnvironmentProfile",
     "WorkflowStep",
     "__version__",
+    "adapt_uispec_for_partner",
     "aggregate_cluster_telemetry",
     "detect_degraded_nodes",
+    "diagnose_partner_environment",
     "evaluate_node_telemetry",
     "execute_workflow_transition",
     "summarize_telemetry_json",
     "synthesize_workflow_uispec",
+    "validate_partner_data_schema",
 ]
