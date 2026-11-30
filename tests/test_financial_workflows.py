@@ -1,6 +1,11 @@
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from hostshift.workflows import (
     FinancialWorkflowConfig,
@@ -13,8 +18,7 @@ from hostshift.workflows import (
 )
 
 
-@pytest.fixture
-def default_config() -> FinancialWorkflowConfig:
+def _make_default_config() -> FinancialWorkflowConfig:
     return FinancialWorkflowConfig(
         workflow_id="wf_card_approval",
         title="Corporate Card Spend Approval",
@@ -26,6 +30,11 @@ def default_config() -> FinancialWorkflowConfig:
             WorkflowStep(step_id="finance_audit", name="Finance Audit", required_role="finance"),
         ],
     )
+
+
+@pytest.fixture
+def default_config() -> FinancialWorkflowConfig:
+    return _make_default_config()
 
 
 def test_workflow_execution_normal_approval(default_config: FinancialWorkflowConfig) -> None:
@@ -199,3 +208,17 @@ def test_workflow_synthesize_uispec_structure(default_config: FinancialWorkflowC
     assert "amount" in spec["state"]
     assert "currency" in spec["state"]
     assert spec["state"]["currency"]["default"] == "CAD"
+
+
+if __name__ == "__main__":
+    cfg = _make_default_config()
+    test_workflow_execution_normal_approval(cfg)
+    test_workflow_empty_steps_rejected()
+    test_workflow_malformed_currency_rejected()
+    test_workflow_spending_limit_boundary_enforcement(cfg)
+    test_workflow_unauthorized_role_raises_error(cfg)
+    test_workflow_invalid_transition_action_rejected(cfg)
+    test_workflow_missing_receipt_blocked(cfg)
+    test_workflow_synthesize_uispec_structure(cfg)
+    print("  PASS  test_financial_workflows")
+    print("\n8/8 passed")

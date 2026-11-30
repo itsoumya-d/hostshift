@@ -7,6 +7,13 @@
 
 HostShift measures the cross-platform portability of LLM-generated user interfaces across Web, iOS (SwiftUI), Android (Compose), and Terminal (Textual).
 
+## Integration with Broadcast Control Service
+
+HostShift pairs with `broadcast-control-service` to validate and govern LLM-generated broadcast graphics.
+UISpec components meeting interaction parity thresholds (>= 0.80) are promoted to live broadcast rundowns with full actor audit trails.
+Run the integration demo: `python integrations/broadcast-control-service/example.py`
+
+
 **Do agent-generated interfaces survive a change of host?**
 
 A benchmark for the portability of LLM-generated user interfaces. One

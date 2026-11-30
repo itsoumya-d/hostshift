@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import sys
+from pathlib import Path
+
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from hostshift.partner_deployment import (
     DeploymentDiagnosticReport,
@@ -84,7 +89,9 @@ def test_partner_deployment_boundary_bandwidth_limits() -> None:
 def test_partner_deployment_unsupported_host_missing_fails() -> None:
     with pytest.raises(PartnerDeploymentError, match="Unsupported primary_host"):
         diagnose_partner_environment(
-            PartnerEnvironmentProfile(partner_id="p_bad_host", country_code="BD", primary_host="symbian_os")
+            PartnerEnvironmentProfile(
+                partner_id="p_bad_host", country_code="BD", primary_host="symbian_os"
+            )
         )
 
 
@@ -99,19 +106,39 @@ def test_partner_deployment_offline_buffering_invariant() -> None:
         assert rep.offline_ready is True
         assert rep.buffer_capacity >= 100
 
-    prof_online = PartnerEnvironmentProfile(partner_id="p_online", country_code="UG", connectivity_mode="online")
+    prof_online = PartnerEnvironmentProfile(
+        partner_id="p_online", country_code="UG", connectivity_mode="online"
+    )
     rep_online = diagnose_partner_environment(prof_online)
     assert rep_online.offline_ready is False
     assert rep_online.buffer_capacity == 0
 
 
 def test_partner_deployment_schema_validation_error_and_success() -> None:
-    valid_payload = {"patient_id": "P-101", "timestamp": "2026-11-30T10:00:00Z", "clinic_code": "CL-09"}
+    valid_payload = {
+        "patient_id": "P-101",
+        "timestamp": "2026-11-30T10:00:00Z",
+        "clinic_code": "CL-09",
+    }
     assert validate_partner_data_schema(valid_payload, ["patient_id", "timestamp"]) is True
     assert validate_partner_data_schema(valid_payload, []) is True
 
-    with pytest.raises(PartnerDeploymentError, match="Missing required partner data fields: missing_metric"):
+    with pytest.raises(
+        PartnerDeploymentError, match="Missing required partner data fields: missing_metric"
+    ):
         validate_partner_data_schema(valid_payload, ["patient_id", "missing_metric"])
 
     with pytest.raises(PartnerDeploymentError, match="must be a dictionary"):
         validate_partner_data_schema("invalid_string_payload", ["patient_id"])  # type: ignore[arg-type]
+
+
+if __name__ == "__main__":
+    test_partner_deployment_normal_adaptation()
+    test_partner_deployment_empty_profile_rejected()
+    test_partner_deployment_malformed_connectivity_error()
+    test_partner_deployment_boundary_bandwidth_limits()
+    test_partner_deployment_unsupported_host_missing_fails()
+    test_partner_deployment_offline_buffering_invariant()
+    test_partner_deployment_schema_validation_error_and_success()
+    print("  PASS  test_partner_deployment")
+    print("\n7/7 passed")
