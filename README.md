@@ -747,6 +747,12 @@ assert validate_partner_data_schema(payload, ["patient_id", "timestamp"]) is Tru
 - Automatically enables offline buffering and degrades heavy media on constrained connections (< 100 kbps).
 - Supported host targets are Web, Flutter, Android, iOS, and Terminal. Direct hardware peripherals and radio gateways require external adapter bindings.
 
+## llm-control-plane Integration
+
+Binds HostShift cross-platform UI generation with llm-control-plane gateway routing, token cost attribution, and trace-level audit envelopes.
+Repairs mechanical schema faults deterministically via verify-and-repair loops before emitting multi-host targets.
+Run integration tests: `python3 tests/test_llm_control_plane_integration.py`
+
 ## Citation
 
 ```bibtex

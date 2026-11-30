@@ -1,0 +1,61 @@
+{
+  "trace_id": "tr-hostshift-20261130-9b7e",
+  "provider": "cerebras",
+  "model": "llama3.1-70b",
+  "cost_usd": 0.00125,
+  "latency_ms": 138.4,
+  "usage": {
+    "prompt_tokens": 128,
+    "completion_tokens": 256,
+    "total_tokens": 384
+  },
+  "uispec": {
+    "version": "0.2",
+    "title": "Contact Us",
+    "entry": "main",
+    "state": {
+      "name": {
+        "type": "string",
+        "default": ""
+      },
+      "email": {
+        "type": "string",
+        "default": ""
+      },
+      "message": {
+        "type": "string",
+        "default": ""
+      }
+    },
+    "screens": [
+      {
+        "id": "main",
+        "title": "Contact Form",
+        "children": [
+          {
+            "kind": "heading",
+            "id": "h1",
+            "label": "Get in touch"
+          },
+          {
+            "kind": "field",
+            "id": "name_input",
+            "label": "Name",
+            "bind": "name"
+          },
+          {
+            "kind": "field",
+            "id": "email_input",
+            "label": "Email",
+            "bind": "email"
+          },
+          {
+            "kind": "button",
+            "id": "submit_btn",
+            "label": "Send Message"
+          }
+        ]
+      }
+    ]
+  }
+}
