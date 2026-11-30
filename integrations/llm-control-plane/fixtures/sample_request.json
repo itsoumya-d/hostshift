@@ -1,0 +1,7 @@
+{
+  "task_id": "task-ui-contact-001",
+  "prompt": "Create a responsive contact form with name, email, and message inputs and a submit button.",
+  "target_host": "web",
+  "max_cost_usd": 0.05,
+  "tenant_id": "engineering-test"
+}
