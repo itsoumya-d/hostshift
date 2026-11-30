@@ -56,15 +56,19 @@ def diagnose_partner_environment(profile: PartnerEnvironmentProfile) -> Deployme
     if not profile.country_code or len(profile.country_code.strip()) not in (2, 3):
         raise PartnerDeploymentError(f"Invalid country_code: {profile.country_code}")
     if profile.connectivity_mode not in VALID_CONNECTIVITY_MODES:
+        modes = sorted(VALID_CONNECTIVITY_MODES)
         raise PartnerDeploymentError(
-            f"Invalid connectivity_mode '{profile.connectivity_mode}'. Must be one of {sorted(VALID_CONNECTIVITY_MODES)}"
+            f"Invalid connectivity_mode '{profile.connectivity_mode}'. Must be one of {modes}"
         )
     if profile.primary_host not in VALID_HOST_PLATFORMS:
+        hosts = sorted(VALID_HOST_PLATFORMS)
         raise PartnerDeploymentError(
-            f"Unsupported primary_host '{profile.primary_host}'. Must be one of {sorted(VALID_HOST_PLATFORMS)}"
+            f"Unsupported primary_host '{profile.primary_host}'. Must be one of {hosts}"
         )
     if profile.bandwidth_kbps <= 0:
-        raise PartnerDeploymentError(f"bandwidth_kbps must be positive, got {profile.bandwidth_kbps}")
+        raise PartnerDeploymentError(
+            f"bandwidth_kbps must be positive, got {profile.bandwidth_kbps}"
+        )
 
     applied_rules: list[str] = []
     warnings: list[str] = []
@@ -78,7 +82,9 @@ def diagnose_partner_environment(profile: PartnerEnvironmentProfile) -> Deployme
 
     if profile.bandwidth_kbps <= 100:
         applied_rules.append("low_bandwidth_asset_compression")
-        warnings.append(f"Severely constrained bandwidth ({profile.bandwidth_kbps} kbps): rich media stripped")
+        warnings.append(
+            f"Severely constrained bandwidth ({profile.bandwidth_kbps} kbps): rich media stripped"
+        )
 
     if len(profile.locales) > 1:
         applied_rules.append("multi_locale_resource_bundling")
@@ -94,7 +100,10 @@ def diagnose_partner_environment(profile: PartnerEnvironmentProfile) -> Deployme
     )
 
 
-def adapt_uispec_for_partner(uispec: dict[str, Any], profile: PartnerEnvironmentProfile) -> dict[str, Any]:
+def adapt_uispec_for_partner(
+    uispec: dict[str, Any],
+    profile: PartnerEnvironmentProfile,
+) -> dict[str, Any]:
     """Adapts a HostShift UI specification for partner bandwidth and connectivity limits."""
     diag = diagnose_partner_environment(profile)
     adapted = copy.deepcopy(uispec)
