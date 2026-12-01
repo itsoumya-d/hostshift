@@ -754,6 +754,48 @@ assert validate_partner_data_schema(payload, ["patient_id", "timestamp"]) is Tru
 - Automatically enables offline buffering and degrades heavy media on constrained connections (< 100 kbps).
 - Supported host targets are Web, Flutter, Android, iOS, and Terminal. Direct hardware peripherals and radio gateways require external adapter bindings.
 
+## On-Device ML & Speech Runtime Adapter
+
+`hostshift.edge_runtime` validates on-device ML and speech model deployments across mobile/edge hardware constraints (`onnx-runtime`, `tflite`, `qnn-snpe`, `coreml`) without external SDK dependencies:
+- Validates quantized model footprints (`fp32`, `fp16`, `int8`, `int4`), audio sample rates (`8000–48000` Hz), and real-time factor budgets (`max_rtf <= 1.0`).
+- Runs pluggable `InferenceProbe` telemetry against device RAM budgets, inference latency SLAs, and supported backend sets, emitting deterministic SHA-256 configuration digests.
+
+### Runnable Example
+
+```python
+from hostshift.edge_runtime import (
+    DeviceConstraintProfile,
+    EdgeRuntimeAdapter,
+    SpeechModelConfig,
+    StaticInferenceProbe,
+)
+
+device = DeviceConstraintProfile(
+    device_id="qcs-8gen3-android",
+    platform="android-arm64",
+    ram_budget_mb=512.0,
+    max_latency_ms=120.0,
+    supported_backends=frozenset({"onnx-runtime", "qnn-snpe", "tflite"}),
+    has_npu=True,
+)
+model = SpeechModelConfig(
+    model_id="asr-streaming-tiny-int8",
+    backend="onnx-runtime",
+    quantization="int8",
+    model_size_mb=95.0,
+    sample_rate_hz=16000,
+    max_rtf=0.40,
+)
+probe = StaticInferenceProbe(latency_ms=42.5, real_time_factor=0.18, peak_memory_mb=130.0)
+report = EdgeRuntimeAdapter().evaluate(model, device, probe)
+assert report.deployable is True
+```
+
+### Limits
+
+- Telemetry probes use injected `InferenceProbe` adapters; native hardware execution bindings (ONNX Runtime Mobile / QNN / TFLite) plug in via `InferenceProbe.measure`.
+- Assumes single-model peak memory estimation; multi-model concurrent scheduling budgets are managed by the host orchestrator.
+
 ## llm-control-plane Integration
 
 Binds HostShift cross-platform UI generation with llm-control-plane gateway routing, token cost attribution, and trace-level audit envelopes.

@@ -17,6 +17,17 @@ The command line is the primary interface:
 
 from __future__ import annotations
 
+from .edge_runtime import (
+    DeviceConstraintProfile,
+    EdgeRuntimeAdapter,
+    EdgeRuntimeError,
+    EdgeRuntimeEvaluation,
+    InferenceProbe,
+    ProbeMeasurement,
+    RuntimeBackendError,
+    SpeechModelConfig,
+    StaticInferenceProbe,
+)
 from .partner_deployment import (
     DeploymentDiagnosticReport,
     PartnerDeploymentError,
@@ -47,12 +58,21 @@ __version__ = "0.2.0"
 __all__ = [
     "ClusterTelemetryReport",
     "DeploymentDiagnosticReport",
+    "DeviceConstraintProfile",
+    "EdgeRuntimeAdapter",
+    "EdgeRuntimeError",
+    "EdgeRuntimeEvaluation",
     "FinancialWorkflowConfig",
     "HealthThresholds",
+    "InferenceProbe",
     "NodeHealthEvaluation",
     "NodeTelemetrySample",
     "PartnerDeploymentError",
     "PartnerEnvironmentProfile",
+    "ProbeMeasurement",
+    "RuntimeBackendError",
+    "SpeechModelConfig",
+    "StaticInferenceProbe",
     "WorkflowStep",
     "__version__",
     "adapt_uispec_for_partner",
