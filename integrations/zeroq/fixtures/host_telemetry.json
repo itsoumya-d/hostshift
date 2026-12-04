@@ -1,0 +1,54 @@
+[
+  {
+    "run_id": "hs-run-web-001",
+    "host": "web",
+    "spec_id": "checkout_flow_v2",
+    "render_ms": 9.4,
+    "render_parity": 0.96,
+    "accessibility_parity": 0.94,
+    "interaction_parity": 0.91,
+    "timestamp": 1764840000000,
+    "seq": 1,
+    "ttl": 60000,
+    "retryCount": 0
+  },
+  {
+    "run_id": "hs-run-ios-002",
+    "host": "ios",
+    "spec_id": "checkout_flow_v2",
+    "render_ms": 21.8,
+    "render_parity": 0.89,
+    "accessibility_parity": 0.88,
+    "interaction_parity": 0.84,
+    "timestamp": 1764840001000,
+    "seq": 2,
+    "ttl": 60000,
+    "retryCount": 0
+  },
+  {
+    "run_id": "hs-run-android-003",
+    "host": "android",
+    "spec_id": "checkout_flow_v2",
+    "render_ms": 19.2,
+    "render_parity": 0.85,
+    "accessibility_parity": 0.82,
+    "interaction_parity": 0.80,
+    "timestamp": 1764840002000,
+    "seq": 3,
+    "ttl": null,
+    "retryCount": -1
+  },
+  {
+    "run_id": "hs-run-flutter-004",
+    "host": "flutter",
+    "spec_id": "checkout_flow_v2",
+    "render_ms": 16.0,
+    "render_parity": 0.93,
+    "accessibility_parity": 0.91,
+    "interaction_parity": 0.87,
+    "timestamp": 1764840003000,
+    "seq": null,
+    "ttl": null,
+    "retryCount": 0
+  }
+]
