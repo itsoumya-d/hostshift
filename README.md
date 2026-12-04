@@ -13,6 +13,12 @@ HostShift pairs with `broadcast-control-service` to validate and govern LLM-gene
 UISpec components meeting interaction parity thresholds (>= 0.80) are promoted to live broadcast rundowns with full actor audit trails.
 Run the integration demo: `python integrations/broadcast-control-service/example.py`
 
+## Integration with ZeroQ
+
+HostShift pairs with `zeroq` to validate, repair, and partition multi-host UI parity and 16 ms frame-budget runs through `zeroq`'s public CLI (`verify`, `repair`, `medallion`).
+Malformed headers are repaired (`2/4 -> 4/4` passing envelopes) and frames exceeding `16.0 ms` are routed with Bronze/Silver/Gold conservation across hosts.
+Run the integration demo: `python3 integrations/zeroq/example.py`
+
 
 **Do agent-generated interfaces survive a change of host?**
 
