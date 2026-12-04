@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import importlib.util
 import json
 import shutil
 import subprocess
@@ -14,14 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-_adapter_path = REPO_ROOT / "integrations" / "zeroq" / "adapter.py"
-_spec = importlib.util.spec_from_file_location("zeroq_adapter_mod", _adapter_path)
-if _spec is None or _spec.loader is None:
-    raise ImportError(f"Cannot load adapter module from {_adapter_path}")
-_mod = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_mod)
-ZeroQConfig = _mod.ZeroQConfig
-ZeroQTelemetryAdapter = _mod.ZeroQTelemetryAdapter
+from integrations.zeroq import ZeroQConfig, ZeroQTelemetryAdapter  # noqa: E402
 
 
 def test_to_envelopes_flags_over_16ms_budget() -> None:
