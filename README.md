@@ -19,6 +19,25 @@ HostShift pairs with `zeroq` to validate, repair, and partition multi-host UI pa
 Malformed headers are repaired (`2/4 -> 4/4` passing envelopes) and frames exceeding `16.0 ms` are routed with Bronze/Silver/Gold conservation across hosts.
 Run the integration demo: `python3 integrations/zeroq/example.py`
 
+## AMR Behaviour State Machine
+
+`hostshift.amr_state_machine` is a deterministic behaviour model for an autonomous mobile robot: typed events drive transitions between idle, navigating, paused, charging and error-recovery states, with the transition table kept as data. Battery-driven transitions are guarded (low battery at or under the configured threshold routes to charging; charge-complete only at or over the resume threshold), faults require an error code and route to error recovery, and well-formed events that are not allowed in the current state are reported as rejected results with the allowed events listed — the machine never crashes on an unexpected event. Malformed input (unknown event kind, battery outside 0–100, fault without a code, invalid thresholds) raises `AmrStateMachineError` saying what to pass instead, and a failing event stream is wrapped with the last good state preserved.
+
+```python
+from hostshift.amr_state_machine import AmrEvent, AmrStateMachine
+
+machine = AmrStateMachine()
+machine.transition(AmrEvent(kind="assign_task"))                        # idle -> navigating
+machine.transition(AmrEvent(kind="low_battery", battery_percent=18.0))  # navigating -> charging
+machine.transition(AmrEvent(kind="charge_complete", battery_percent=85.0))  # charging -> idle
+result = machine.transition(AmrEvent(kind="fault", error_code="MOTOR_STALL"))  # rejected in idle
+```
+
+Measured: `pytest tests/test_amr_state_machine.py` — 7/7 passing (normal lifecycle, empty/malformed input, exact battery boundaries at 20%/80%, event-stream failure preserving the last good state, fault recovery, and a property test over every event in every state).
+
+### Limits
+
+Behaviour model only: it does not drive motors, plan paths, or run SLAM/localization, and it has no ROS/C++ bindings — sensor drivers and navigation algorithms stay in the robot stack this model would sit above.
 
 **Do agent-generated interfaces survive a change of host?**
 

@@ -17,6 +17,14 @@ The command line is the primary interface:
 
 from __future__ import annotations
 
+from .amr_state_machine import (
+    ALL_EVENT_KINDS,
+    AmrEvent,
+    AmrState,
+    AmrStateMachine,
+    AmrStateMachineError,
+    TransitionResult,
+)
 from .edge_runtime import (
     DeviceConstraintProfile,
     EdgeRuntimeAdapter,
@@ -56,6 +64,12 @@ from .workflows import (
 __version__ = "0.2.0"
 
 __all__ = [
+    "ALL_EVENT_KINDS",
+    "AmrEvent",
+    "AmrState",
+    "AmrStateMachine",
+    "AmrStateMachineError",
+    "TransitionResult",
     "ClusterTelemetryReport",
     "DeploymentDiagnosticReport",
     "DeviceConstraintProfile",
