@@ -827,6 +827,18 @@ Binds HostShift cross-platform UI generation with llm-control-plane gateway rout
 Repairs mechanical schema faults deterministically via verify-and-repair loops before emitting multi-host targets.
 Run integration tests: `python3 tests/test_llm_control_plane_integration.py`
 
+## Fixed-Corpus Host Benchmark (`bench/run_bench.py`)
+
+Measured across all `99` specs in `tasks/reference_specs/` (`validate_spec` + `emit` + simulated `widget_tree` parity); full table saved in [results/2026-12-11.md](results/2026-12-11.md):
+
+| Host | Passed | Mean RP | Mean AP | Mean (ms) | p95 (ms) | Throughput (specs/s) |
+|---|---|---|---|---|---|---|
+| `web` | 99/99 | 1.000 | 0.998 | 0.129 | 0.427 | 7710.9 |
+| `swiftui` | 99/99 | 1.000 | 0.998 | 0.169 | 0.492 | 5913.6 |
+| `compose` | 99/99 | 1.000 | 0.998 | 0.170 | 0.533 | 5876.7 |
+| `flutter` | 99/99 | 1.000 | 0.998 | 0.182 | 0.526 | 5469.9 |
+| `tui` | 99/99 | 0.645 | 0.380 | 0.163 | 0.746 | 6120.9 |
+
 ## Citation
 
 ```bibtex
