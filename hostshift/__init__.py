@@ -25,6 +25,13 @@ from .amr_state_machine import (
     AmrStateMachineError,
     TransitionResult,
 )
+from .customer_onboarding import (
+    CustomerWorkloadSpec,
+    OnboardingError,
+    OnboardingReport,
+    evaluate_onboarding_suite,
+    run_customer_onboarding,
+)
 from .edge_runtime import (
     DeviceConstraintProfile,
     EdgeRuntimeAdapter,
@@ -71,6 +78,7 @@ __all__ = [
     "AmrStateMachineError",
     "TransitionResult",
     "ClusterTelemetryReport",
+    "CustomerWorkloadSpec",
     "DeploymentDiagnosticReport",
     "DeviceConstraintProfile",
     "EdgeRuntimeAdapter",
@@ -81,6 +89,8 @@ __all__ = [
     "InferenceProbe",
     "NodeHealthEvaluation",
     "NodeTelemetrySample",
+    "OnboardingError",
+    "OnboardingReport",
     "PartnerDeploymentError",
     "PartnerEnvironmentProfile",
     "ProbeMeasurement",
@@ -94,7 +104,9 @@ __all__ = [
     "detect_degraded_nodes",
     "diagnose_partner_environment",
     "evaluate_node_telemetry",
+    "evaluate_onboarding_suite",
     "execute_workflow_transition",
+    "run_customer_onboarding",
     "summarize_telemetry_json",
     "synthesize_workflow_uispec",
     "validate_partner_data_schema",
