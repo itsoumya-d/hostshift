@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "wcag",
+      "topic": "wcag",
+      "country": "global",
+      "source_url": "https://www.w3.org/TR/WCAG22/",
+      "rules_updated": "2026-12-26",
+      "sha256": "7848db3d28b7ae85da255e3ca5e130f08b6a3095f9370832cbc169073bd3e22e"
+    },
+    {
+      "id": "textual",
+      "topic": "textual",
+      "country": "global",
+      "source_url": "https://textual.textualize.io/",
+      "rules_updated": "2026-12-26",
+      "sha256": "b97335161ae095107938decf17858fa96fe5ae639d77bed0dd42b70881adf633"
+    },
+    {
+      "id": "android-compose",
+      "topic": "android-compose",
+      "country": "global",
+      "source_url": "https://developer.android.com/develop/ui/compose/documentation",
+      "rules_updated": "2026-12-26",
+      "sha256": "51b59b8b990daa4729d2b44a5832e91e3bc2c0aa330655ff4db6695c8f81fe2b"
+    },
+    {
+      "id": "swiftui",
+      "topic": "swiftui",
+      "country": "global",
+      "source_url": "https://developer.apple.com/documentation/swiftui/",
+      "rules_updated": "2026-12-26",
+      "sha256": "7d38696d7959a7e0f6dd6053c591f0164470520b2a2e0d03ab7d346e2db61467"
+    },
+    {
+      "id": "playwright",
+      "topic": "playwright",
+      "country": "global",
+      "source_url": "https://playwright.dev/python/docs/intro",
+      "rules_updated": "2026-12-26",
+      "sha256": "a38265f6a0293ca49657a8c975ccb61ce1888194c303ffdfb9d460b535ebb31e"
+    }
+  ]
+}

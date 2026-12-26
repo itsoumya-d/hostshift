@@ -1,0 +1,42 @@
+name: Source Watch
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check official sources (never fails red)
+        run: python3 scripts/watch.py --lock sources.lock.json --watch-dir watch
+
+      - name: Commit changes and open review issue when changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain watch/)" ]; then
+            echo "No source text changes detected."
+            exit 0
+          fi
+          changed=$(git status --porcelain watch/ | awk '{print $2}' | tr '\n' ' ')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watch/
+          git commit -m "chore(watch): record upstream source change"
+          git push
+          gh issue create \
+            --title "Source changed: ${changed}" \
+            --body "Daily source watch recorded text changes in: ${changed}. No rules were edited automatically; a human must review and approve any rule update."

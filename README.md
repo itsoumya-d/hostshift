@@ -856,6 +856,27 @@ Measured across all `99` specs in `tasks/reference_specs/` (`validate_spec` + `e
 | `flutter` | 99/99 | 1.000 | 0.998 | 0.182 | 0.526 | 5469.9 |
 | `tui` | 99/99 | 0.645 | 0.380 | 0.163 | 0.746 | 6120.9 |
 
+## How it stays current
+
+`scripts/watch.py` checks five pinned official documentation sources listed in `sources.lock.json`:
+
+- **WCAG 2.2** (`https://www.w3.org/TR/WCAG22/`)
+- **Textual** (`https://textual.textualize.io/`)
+- **Android Jetpack Compose** (`https://developer.android.com/develop/ui/compose/documentation`)
+- **Apple SwiftUI** (`https://developer.apple.com/documentation/swiftui/`)
+- **Playwright for Python** (`https://playwright.dev/python/docs/intro`)
+
+`.github/workflows/watch.yml` runs once a day at `06:17 UTC` (and on manual `workflow_dispatch`). It strips HTML markup, hashes the visible text, and—only when a hash changes—writes a dated diff report to `watch/<topic>/<YYYY-MM-DD>.json`, updates `watch/latest.json`, commits `watch/`, and opens a GitHub issue (`Source changed: ...`) for a human to review. It never edits `sources.lock.json` or any rule automatically; a human approves every change. Network, timeout, or HTTP errors are caught, logged to the workflow summary, and retried tomorrow with exit code `0`.
+
+At runtime, `hostshift hosts` reads the active country (`HOSTSHIFT_COUNTRY`, default `global`) and timezone (`HOSTSHIFT_TZ` / `TZ`, default system timezone), checks `watch/latest.json`, and prints a warning to stderr when pinned rules are older than the newest recorded source change.
+
+Run locally:
+
+```bash
+python3 scripts/watch.py --lock sources.lock.json --watch-dir watch
+python3 -m pytest tests/test_watch.py -q
+```
+
 ## Citation
 
 ```bibtex
