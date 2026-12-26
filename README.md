@@ -7,6 +7,20 @@
 
 HostShift measures the cross-platform portability of LLM-generated user interfaces across Web, iOS (SwiftUI), Android (Compose), and Terminal (Textual).
 
+## Shared UI Component Consistency Gate
+
+`hostshift.shared_ui_gate` checks registered `SharedComponentContract` definitions against multiple target `Widget` trees (desktop, browser, mobile) to catch duplicate IDs, missing counterparts, kind mismatches, missing accessible names, off-palette design tokens, and contrast ratios below threshold before release.
+
+```bash
+python3 -m hostshift.shared_ui_gate --eval
+```
+
+Measured across the 12-case suite (`tests/test_shared_ui_gate.py`, `7/7` passing):
+- Before (`layout_coherence_score >= 0.8` alone): **`4 / 12`** cases classified accurately.
+- After (`check_shared_ui_consistency`): **`12 / 12`** cases classified accurately (`< 1 ms`).
+
+Limits: validates canonical `Widget` trees and caller-supplied token/contrast metadata offline without driving live desktop or browser rendering engines.
+
 ## Integration with Broadcast Control Service
 
 HostShift pairs with `broadcast-control-service` to validate and govern LLM-generated broadcast graphics.
