@@ -399,6 +399,10 @@ def cmd_hosts(args) -> int:
     print()
     print("Source of truth: hostshift/render/base.py. A parity gap explained by a")
     print("row above is a host property; anything else indicts the renderer.")
+    from .watch_status import check_staleness
+
+    for warning in check_staleness():
+        print(warning, file=sys.stderr)
     return 0
 
 
