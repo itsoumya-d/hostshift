@@ -21,6 +21,22 @@ Measured across the 12-case suite (`tests/test_shared_ui_gate.py`, `7/7` passing
 
 Limits: validates canonical `Widget` trees and caller-supplied token/contrast metadata offline without driving live desktop or browser rendering engines.
 
+## Flutter Widget & Playback Telemetry Audit
+
+`hostshift.flutter_audit` checks Flutter/Dart UI sources and optional playback telemetry offline for unbalanced braces, unimplemented stubs, unlabeled `TextField`/`ElevatedButton` widgets, unbounded `ListView` inside `Column`, frame times over `16.67 ms`, buffer-ahead under `2000 ms`, and rebuffer ratios over `0.02`.
+
+```bash
+python3 -m hostshift.flutter_audit --eval
+python3 -m hostshift.flutter_audit --file generated_app.dart
+```
+
+Measured on the 12-case suite (`tests/test_flutter_audit.py`, `7/7` passing):
+- Before (non-empty + balanced braces only): **`4 / 12`** cases classified accurately.
+- After (`audit_flutter_bundle`): **`12 / 12`** cases classified accurately.
+- Against `FlutterRenderer().emit(...)`, it flags the existing `hygiene:unimplemented_stub` (`// replaced below`).
+
+Limits: static regex/brace checks and caller-supplied telemetry only; it does not run the Dart analyzer, Flutter widget tests, or live video decoders.
+
 ## Integration with Broadcast Control Service
 
 HostShift pairs with `broadcast-control-service` to validate and govern LLM-generated broadcast graphics.
